@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <title>APEX / NIGHT RUN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="scene" aria-label="3D night racing game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Apex Night Run"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> / NIGHT RUN</span></span></a>
+      <div class="session-pill"><span class="live-dot"></span><span id="session-label">PRACTICE SESSION</span></div>
+      <button class="sound-button" id="sound-button" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="race-hud" id="race-hud" aria-live="polite">
+      <div class="hud-left glass">
+        <div class="eyebrow">NIGHT CIRCUIT <span>•</span> NEON HARBOR</div>
+        <div class="lap-readout"><span class="lap-number" id="lap-number">01</span><span class="lap-sep">/</span><span class="lap-total">03</span><div class="lap-caption">LAP</div></div>
+        <div class="timing-row"><span>TIME</span><strong id="race-time">00:00.00</strong></div>
+        <div class="timing-row best-row"><span>BEST</span><strong id="best-time">--:--.--</strong></div>
+      </div>
+      <div class="hud-center">
+        <div class="race-status" id="race-status"><i></i> GRID READY</div>
+        <div class="position"><strong id="position">1</strong><span> / 4</span></div>
+        <div class="position-label">POSITION</div>
+      </div>
+      <div class="hud-right glass">
+        <div class="speed-wrap"><div class="speed-line"><span class="speed-value" id="speed-value">000</span><span class="speed-unit">KM/H</span></div><div class="speed-bar"><i id="speed-bar"></i></div></div>
+        <div class="gear-wrap"><div class="gear-label">GEAR</div><div class="gear-value" id="gear-value">N</div></div>
+        <div class="rpm"><span>RPM</span><div class="rpm-track"><i id="rpm-bar"></i></div></div>
+      </div>
+      <div class="toast" id="toast">CLEAN RACING</div>
+    </section>
+    <div class="mini-map glass" id="mini-map"><canvas id="map-canvas" width="180" height="120"></canvas><span>NEON HARBOR</span></div>
+    <div class="controls-hint" id="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><i></i><kbd>SPACE</kbd><span>HANDBRAKE</span></div>
+    <section class="start-screen" id="start-screen">
+      <div class="start-content">
+        <div class="season-tag"><span></span> STREET SERIES&nbsp; / &nbsp;EVENT 04</div>
+        <h1>OWN THE<br><em>NIGHT.</em></h1>
+        <p class="intro">The city sleeps. The circuit doesn't.<br>Three laps. One shot at the podium.</p>
+        <button class="start-button" id="start-button"><span>START ENGINE</span><b>↗</b></button>
+        <div class="start-foot"><span>01 — 03</span><div></div><span>NEON HARBOR GP</span></div>
+      </div>
+      <div class="car-caption"><span class="caption-line"></span><span>RX-7 <b>WIDEBODY</b></span><small>ROTARY / 2.6L TWIN TURBO</small></div>
+      <div class="start-bottom"><span>BEST LAP <b id="menu-best">--:--.--</b></span><span>© APEX MOTORSPORT 2025</span></div>
+    </section>
+    <section class="finish-screen hidden" id="finish-screen">
+      <div class="finish-card glass"><div class="season-tag"><span></span> CHECKERED FLAG</div><h2 id="finish-title">NIGHT<br><em>CLAIMED.</em></h2><p id="finish-copy">You own this circuit.</p><div class="finish-stats"><div><small>FINAL TIME</small><strong id="final-time">00:00.00</strong></div><div><small>BEST LAP</small><strong id="finish-best">--:--.--</strong></div><div><small>FINISH</small><strong id="finish-position">P1</strong></div></div><button class="start-button" id="restart-button"><span>RACE AGAIN</span><b>↻</b></button></div>
+    </section>
+    <div class="loading" id="loading"><div class="loading-mark">A</div><span>PREPARING THE CIRCUIT</span><i></i></div>
+    <div class="touch-controls" id="touch-controls"><div class="touch-steer"><button data-control="left">◀</button><button data-control="right">▶</button></div><div class="touch-drive"><button data-control="brake">BRAKE</button><button data-control="gas">GAS</button></div></div>
+    <div class="error-note" id="error-note"></div>
+  </main>
+</body>
+</html>
